@@ -179,6 +179,15 @@ button:hover {
 
 </div>
 
+<br><br>
+
+    <button onclick="startSong()">
+    "Surprise Opened! 💗"
+    </button>    
+
+    <audio id="music" src="music.mp3"></audio>
+    </div>
+    
 <script>
     function showSurprise() {
     const surprise = document.getElementById("surprise");
@@ -209,29 +218,6 @@ function createHeart() {
 }
 
 setInterval(createHeart, 500);
-
-<!-- Background Music -->
-<audio id="bgMusic" loop>
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicButton" onclick="toggleMusic()">
-    🎵 Play Music
-</button>
-
-<script>
-const music = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
-
-function toggleMusic() {
-    if (music.paused) {
-        music.play();
-        musicButton.innerHTML = "⏸ Pause Music";
-    } else {
-        music.pause();
-        musicButton.innerHTML = "🎵 Play Music";
-    }
-}
     
 </script>
 
