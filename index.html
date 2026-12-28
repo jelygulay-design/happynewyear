@@ -139,21 +139,21 @@ button:hover {
     <h1>A Little Thank You!</h1>
 
     <p class="subtitle">
-        A special message for my dearest cousin 💗
+        A special message for you 💗
     </p>
 
     <div class="message">
-        Heyyy, Cousin! 🥰<br><br>
+        Hi te! 🥰<br><br>
 
         I know this thank you is a little late,
         but I just want you to know how much
         I appreciate your gift.<br><br>
 
-        I'm sorry ngayon lang ako nakapagpasalamat.
-        Things have been quite busy lately,
-        but I never forgot about your kindness.<br><br>
+        Sorry yana la ak nakapagpasalamat.
+        Na busy tas makalimot pirme ahahah,
+        but I never forgot about your kindness. (wow ahhah)<br><br>
 
-        I really love the headset you gave me!
+        Kaupay sa headset na imo gihatag good quality!
         Thank you for making me feel special.
     </div>
 
@@ -163,13 +163,10 @@ button:hover {
 
     <div id="surprise">
         <h2>Thank You So Much! 💕</h2>
-        <br>
-        Your gift is not just a headset,
-        it's also a reminder of how thoughtful
-        and sweet you are.<br><br>
 
-        I'm lucky to have a cousin like you.
-        Stay pretty, happy, and amazing! 🌷<br><br>
+        Swerte sini te sa imo mapangasawa kung mangasawa man.
+        Stay pretty, happy, amazing, and be humble, more happinnes, 
+        more success to come! 🌷<br><br>
 
         Love lots! 💗
         <br><br>
@@ -183,35 +180,30 @@ button:hover {
 </div>
 
 <script>
-function showSurprise() {
-    const surprise = document.getElementById("surprise");
 
-    surprise.style.display = "block";
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
 
-    document.querySelector("button").innerText =
-        "Surprise Opened! 💗";
+<button id="musicButton" onclick="toggleMusic()">
+    🎵 Play Music
+</button>
 
-    document.querySelector("button").disabled = true;
+<script>
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        musicButton.innerHTML = "⏸ Pause Music";
+    } else {
+        music.pause();
+        musicButton.innerHTML = "🎵 Play Music";
+    }
 }
-
-function createHeart() {
-    const heart = document.createElement("div");
-
-    heart.className = "heart";
-    heart.innerHTML = Math.random() > 0.5 ? "♡" : "♥";
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 20) + "px";
-    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 10000);
-}
-
-setInterval(createHeart, 500);
+    
 </script>
 
 </body>
