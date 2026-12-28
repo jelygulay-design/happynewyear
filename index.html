@@ -142,6 +142,16 @@ button:hover {
         A special message for you 💗
     </p>
 
+    
+<button id="musicButton" onclick="toggleMusic()">
+    🎵 Play Music
+</button>
+
+<audio id="music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
     <div class="message">
         Hi te! 🥰<br><br>
 
@@ -157,13 +167,10 @@ button:hover {
         Thank you for making me feel special.
     </div>
 
-    <button onclick="showSurprise()">
-        Open Your Surprise 💌
-    </button>
-
-     <audio id="music" src="music.mp3"></audio>
-    </div>
-
+<button id="surpriseButton" onclick="showSurprise()">
+    Open Your Surprise 💌
+</button>
+        
     <div id="surprise">
         <h2>Thank You So Much! 💕</h2>
 
@@ -183,17 +190,34 @@ button:hover {
 </div>
 
 <script>
-    function showSurprise() {
+function showSurprise() {
     const surprise = document.getElementById("surprise");
+    const button = document.getElementById("surpriseButton");
 
     surprise.style.display = "block";
 
-    document.querySelector("button").innerText =
-        "Surprise Opened! 💗";
-
-    document.querySelector("button").disabled = true;
+    button.innerText = "Surprise Opened! 💗";
+    button.disabled = true;
 }
 
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.innerHTML = "⏸ Pause Music";
+        } catch (error) {
+            alert("Unable to play music. Check your music file!");
+            console.error(error);
+        }
+    } else {
+        music.pause();
+        musicButton.innerHTML = "🎵 Play Music";
+    }
+}
+    
 function createHeart() {
     const heart = document.createElement("div");
 
